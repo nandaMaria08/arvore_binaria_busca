@@ -36,7 +36,7 @@ NO * buscar(int cod, NO *aux){
 
 
 NO *remover(int cod, NO *aux) {
-    if (aux == NULL) { // árvore vazia
+    if (aux == NULL) { // arvore vazia
         return NULL;
     } else if (cod < aux->cod) { // vem pela esquerda
         if (aux->esq != NULL) {
@@ -48,17 +48,17 @@ NO *remover(int cod, NO *aux) {
             aux->dir = remover(cod, aux->dir);
         }
         return aux;
-    } else { // encontrou o código para remover
-        if (aux->esq == NULL && aux->dir == NULL) { // nó folha
+    } else { // encontrou o codigo para remover
+        if (aux->esq == NULL && aux->dir == NULL) { // no folha
             free(aux);
             tam--;
             return NULL;
-        } else if (aux->esq == NULL) { // só tem filho do lado direito
+        } else if (aux->esq == NULL) { // so tem filho do lado direito
             NO *filho = aux->dir;
             free(aux);
             tam--;
             return filho;
-        } else if (aux->dir == NULL) { // só tem filho do lado esquerdo
+        } else if (aux->dir == NULL) { // so tem filho do lado esquerdo
             NO *filho = aux->esq;
             free(aux);
             tam--;
@@ -84,7 +84,7 @@ void add (int cod){
     NO * aux = buscar(cod, raiz);
 
     if(aux != NULL && aux->cod == cod ){
-     // codigo duplicado, nao podemos add!
+     // codigo duplicado, nao podemos add
 
     }else{
 
@@ -98,7 +98,7 @@ void add (int cod){
        raiz = novo;
        tam++;
 
-     }else{ // aux->cod != cod - ou seja, retornou o pai do novo no!
+     }else{ // aux->cod != cod, ou seja, retornou o pai do novo no
        if(cod < aux->cod){
        	aux->esq = novo;
        	tam++;
@@ -193,8 +193,8 @@ int main() {
 
     while (raiz != NULL) raiz = remover(raiz->cod, raiz);
 
-    // tentando remover o valor 99 que eh inexistente
-    printf("Remover 99 (ele não existe)\n");
+    // tentando remover o valor 99 que nao existe
+    printf("Remover 99 (ele nao existe)\n");
     add(50);
     add(30);
     add(70);
